@@ -118,12 +118,30 @@ def main():
     else:
         if not shutil.which("yt-dlp"):
             sys.exit("yt-dlp is not installed. Install it (brew install yt-dlp) or download the video and pass the file path.")
-        r = run(["yt-dlp", "--no-warnings", "--no-playlist", "--write-info-json",
-                 "--write-subs", "--write-auto-subs", "--sub-langs", "en.*,en", "--sub-format", "vtt",
-                 "-f", "bv*[height<=720]+ba/b[height<=720]/b", "--merge-output-format", "mp4",
-                 "-o", os.path.join(out, "media.%(ext)s"), a.source], timeout=900)
-        vids = [p for p in glob.glob(os.path.join(out, "media.*"))
-                if p.rsplit(".", 1)[-1] in ("mp4", "mkv", "webm", "mov")]
+        base = ["yt-dlp", "--no-warnings", "--no-playlist", "--write-info-json",
+                "--merge-output-format", "mp4", "-o", os.path.join(out, "media.%(ext)s")]
+        subs_args = ["--write-subs", "--write-auto-subs", "--sub-langs", "en.*,en", "--sub-format", "vtt"]
+
+        def found():
+            return [p for p in glob.glob(os.path.join(out, "media.*"))
+                    if p.rsplit(".", 1)[-1] in ("mp4", "mkv", "webm", "mov")]
+
+        # YouTube often answers caption and direct-stream requests with 429/403 when no PO token
+        # is available, which aborts the whole download. Fall back to: no captions (whisper
+        # transcribes instead), then the HLS stream, which is still served without a token.
+        attempts = [
+            (subs_args + ["-f", "bv*[height<=720]+ba/b[height<=720]/b"], None),
+            (["-f", "bv*[height<=720]+ba/b[height<=720]/b"], "captions blocked; retried without them"),
+            (["-f", "bv*[protocol^=m3u8][height<=720]+ba/b[protocol^=m3u8][height<=720]/b[protocol^=m3u8]"],
+             "direct streams blocked (HTTP 403/429); downloaded the HLS stream instead"),
+        ]
+        for extra, note in attempts:
+            r = run(base + extra + [a.source], timeout=900)
+            if found():
+                if note:
+                    summary["notes"].append(note)
+                break
+        vids = found()
         if not vids:
             summary["notes"].append("download failed: " + (r.stderr.strip().splitlines() or ["unknown error"])[-1])
             json.dump(summary, open(os.path.join(out, "summary.json"), "w"), indent=2)

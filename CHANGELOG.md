@@ -4,6 +4,13 @@ All notable changes to this skill are listed here. Versions follow [semver](http
 patch = fixes and scanner tuning, minor = new patterns, sources or checks, major = a change to the
 report format or profile file.
 
+## [2.0.2] - 2026-11-23
+
+### Fixed
+- `fetch_media.py`: YouTube downloads no longer fail when YouTube blocks caption or direct-stream
+  requests (HTTP 429/403, no PO token). It retries without captions (whisper transcribes
+  instead), then falls back to the HLS stream, and notes which fallback was used.
+
 ## [2.0.1] - 2026-11-20
 
 ### Reverted

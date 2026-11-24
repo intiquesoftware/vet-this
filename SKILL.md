@@ -15,7 +15,7 @@ license: MIT
 user-invocable: true
 argument-hint: "<repo, video or reel URL, or local video path> [what you want to know]"
 metadata:
-  version: "2.0.1"
+  version: "2.0.2"
   category: research
 ---
 
