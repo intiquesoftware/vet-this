@@ -4,6 +4,12 @@ All notable changes to this skill are listed here. Versions follow [semver](http
 patch = fixes and scanner tuning, minor = new patterns, sources or checks, major = a change to the
 report format or profile file.
 
+## [2.0.3] - 2026-11-24
+
+### Fixed
+- Step 2: a vendor's own product launch (no repo) is now checked against the vendor's
+  announcement and docs first; press coverage is secondary and labeled as such.
+
 ## [2.0.2] - 2026-11-23
 
 ### Fixed

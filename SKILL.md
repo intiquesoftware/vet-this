@@ -110,6 +110,10 @@ Find the actual subject:
   (`yt-dlp --flat-playlist --print "%(id)s | %(channel)s | %(title)s" "ytsearch8:<creator> <topic>"`,
   then `yt-dlp --skip-download --write-info-json` on the match). Its description usually
   lists the exact tools and links. Confirm the channel is the same creator.
+- Vendor product or feature (a company's own launch, no repo): the vendor's announcement,
+  docs and pricing pages are the primary sources. Read them before any press, blog or forum
+  coverage, and check every claim against them first. Use secondary sources only for what the
+  vendor pages do not cover, and label them secondary in the report.
 - Tool named but no link: search the web for its official repo or site. Confirm the match
   (same name, same author or same screenshots) before treating it as the subject.
 - `engagement_gates` present ("comment CODE", "link in bio", "DM me") and no public source:
