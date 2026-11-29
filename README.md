@@ -1,5 +1,7 @@
 # Vet This
 
+![Vet This: a magnifying glass inspecting a software package for hype, safety and fit](assets/vet-this-header.png)
+
 A Claude Code skill for the moment you see a hyped tool in a repo, a YouTube video or an
 Instagram reel and wonder whether to try it. Paste the link and ask. vet-this answers three
 questions:
