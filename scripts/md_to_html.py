@@ -42,13 +42,21 @@ BAD = re.compile(r"\b(don't install|do not install|unsafe|doesn't hold|no fit|sk
 WARN = re.compile(r"\b(caveat|partly|mixed|can't verify|unverified|maybe|wait)\b", re.I)
 
 
+def link(href, text):
+    # Web links open in a new tab, so a report viewed inside another page (a dashboard
+    # iframe) does not try to load sites that refuse framing.
+    if re.match(r"https?://", href, re.I):
+        return f'<a href="{href}" target="_blank" rel="noopener">{text}</a>'
+    return f'<a href="{href}">{text}</a>'
+
+
 def inline(t):
     t = html.escape(t, quote=False)
     codes = []
     t = re.sub(r"`([^`]+)`", lambda m: codes.append(m.group(1)) or f"\x00{len(codes)-1}\x00", t)
     t = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", r'<img alt="\1" src="\2">', t)
-    t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', t)
-    t = re.sub(r'(?<!["(>])\b(https?://[^\s<)]+[^\s<).,;])', r'<a href="\1">\1</a>', t)
+    t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", lambda m: link(m.group(2), m.group(1)), t)
+    t = re.sub(r'(?<!["(>])\b(https?://[^\s<)]+[^\s<).,;])', lambda m: link(m.group(1), m.group(1)), t)
     t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
     t = re.sub(r"(?<![*\w])\*([^*\n]+)\*(?!\w)", r"<em>\1</em>", t)
     t = re.sub(r"\x00(\d+)\x00", lambda m: f"<code>{codes[int(m.group(1))]}</code>", t)

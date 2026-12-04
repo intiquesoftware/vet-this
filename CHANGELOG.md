@@ -4,6 +4,13 @@ All notable changes to this skill are listed here. Versions follow [semver](http
 patch = fixes and scanner tuning, minor = new patterns, sources or checks, major = a change to the
 report format or profile file.
 
+## [2.0.4] - 2026-12-04
+
+### Fixed
+- `md_to_html.py`: web links in report.html now open in a new tab (`target="_blank"
+  rel="noopener"`), so a report shown inside a dashboard frame does not try to load sites
+  that refuse framing. Local links are unchanged.
+
 ## [2.0.3] - 2026-11-24
 
 ### Fixed

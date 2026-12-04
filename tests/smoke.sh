@@ -72,6 +72,7 @@ EOF
 check "renders report.html" "$PY" "$S/md_to_html.py" "$T/report.md" "$T/report.html"
 check "  has the table" has "$T/report.html" "<table"
 check "  has the link" has "$T/report.html" 'href="https://example.com"'
+check "  web link opens in new tab" has "$T/report.html" 'target="_blank" rel="noopener"'
 
 # --- 5. local video --------------------------------------------------------------------------
 echo "fetch_media.py (local file)"
