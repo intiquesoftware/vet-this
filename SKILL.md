@@ -167,6 +167,9 @@ issues, and a new owner account is a warning sign.
 3. Name **overlaps** (an installed skill or tool already does this), **concrete uses** (which
    project, which task, what it saves), and **cost** (money, keys, accounts, upkeep).
 4. Respect the profile's limits. A tool that breaks one is "No fit" whatever its quality.
+5. Check which instructions file the subject reads or writes (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`,
+   `.cursorrules`). If it names only `CLAUDE.md` and the user's projects use `AGENTS.md` (check the
+   profile and the current project), say so and name the lines that would need `AGENTS.md` added.
 
 ## Step 5: write the report
 

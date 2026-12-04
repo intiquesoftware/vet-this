@@ -4,6 +4,13 @@ All notable changes to this skill are listed here. Versions follow [semver](http
 patch = fixes and scanner tuning, minor = new patterns, sources or checks, major = a change to the
 report format or profile file.
 
+## [2.1.0] - 2026-12-04
+
+### Added
+- Part (C) now reports which instructions file the subject reads or writes (`CLAUDE.md`,
+  `AGENTS.md`, `GEMINI.md`, `.cursorrules`). When it names only `CLAUDE.md` and the user's
+  projects use `AGENTS.md`, the report lists the lines to change on install.
+
 ## [2.0.4] - 2026-12-04
 
 ### Fixed

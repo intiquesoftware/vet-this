@@ -74,6 +74,8 @@ check "  has the table" has "$T/report.html" "<table"
 check "  has the link" has "$T/report.html" 'href="https://example.com"'
 check "  web link opens in new tab" has "$T/report.html" 'target="_blank" rel="noopener"'
 
+check "template asks for the instructions file" has "$ROOT/references/report-template.md" "Instructions file"
+
 # --- 5. local video --------------------------------------------------------------------------
 echo "fetch_media.py (local file)"
 if command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null; then

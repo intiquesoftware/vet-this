@@ -51,6 +51,8 @@
 
 **Where it could help:** {named projects or workflows, and the concrete job it would do}
 
+**Instructions file:** {which of CLAUDE.md / AGENTS.md / GEMINI.md it reads or writes, with file paths; "none" if it uses none. If it names only CLAUDE.md and the user uses AGENTS.md: the lines to change on install}
+
 **Cost:** {money, API keys, accounts, setup time, ongoing upkeep}
 
 ## Recommendation
