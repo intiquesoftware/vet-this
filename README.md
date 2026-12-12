@@ -11,7 +11,9 @@ questions:
 - **(C) Fit:** is it any use for *your* projects and workflows?
 
 It never installs or runs the thing it reviews. It downloads the video, clones the repo,
-reads the code, and writes a short report (`report.md` plus a styled `report.html`).
+reads the code, and answers in chat. Then it asks whether you want a saved report: a
+`report.md` (a Markdown copy Claude can read in later sessions) plus a styled `report.html`
+for you to read. Say no and nothing is written to disk.
 
 ```
 vet this: https://github.com/someone/shiny-new-skill
@@ -89,6 +91,8 @@ Without a profile, reports go to `./vet-this-reports/` and part (C) uses only th
 project and your installed skills.
 
 ## Where reports go
+
+Only when you ask for a saved report:
 
 ```
 <report_dir>/<YYYY-MM-DD>-<subject>/

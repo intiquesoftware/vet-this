@@ -4,8 +4,8 @@ description: >
   Review a GitHub repo, Claude skill, plugin, MCP server or app, or a YouTube video, Instagram
   reel, TikTok or X post that promotes one, and report three verdicts: (A) does it live up to
   the hype, (B) is it safe to install and use, and (C) is it a fit for the user's projects and
-  workflows. Read-only: clones and reads code, never installs or runs it. Saves report.md and
-  report.html. Use when: "vet this", "/vet-this", "I'm curious about this repo/video/reel",
+  workflows. Read-only: clones and reads code, never installs or runs it. Answers in chat, then
+  offers a saved report (report.md + report.html). Use when: "vet this", "/vet-this", "I'm curious about this repo/video/reel",
   "is this legit", "is this safe to install", "does this live up to the hype", "should I
   install this", "review this skill/plugin/MCP", or the user pastes a repo, video or reel link
   about a tool and asks what you think. NOT for: installing the tool (offer that only after the
@@ -15,13 +15,14 @@ license: MIT
 user-invocable: true
 argument-hint: "<repo, video or reel URL, or local video path> [what you want to know]"
 metadata:
-  version: "2.0.2"
+  version: "2.2.0"
   category: research
 ---
 
 # vet-this
 
-Three questions, one report: **(A) hype**, **(B) safety**, **(C) fit**. Everything here is
+Three questions: **(A) hype**, **(B) safety**, **(C) fit**. The answer goes in chat; a saved
+report is written only if the user asks for one. Everything here is
 read-only. `$SKILL_DIR` below means the folder that contains this SKILL.md.
 
 | Script | Job |
@@ -88,7 +89,7 @@ Pick a `slug`: the subject's own name in lowercase kebab-case (repo name, tool n
   into it: run every command from your normal working folder and pass the work path as an
   argument (`git -C "<work>/repo" log`, `ls "<work>/media"`). Create it with
   `mkdir -p -- "<work>"`. If it already exists from an earlier run, delete it first the same
-  way as in Step 5.
+  way as in Step 7.
 
 ## Step 2: media sources
 
@@ -171,7 +172,23 @@ issues, and a new owner account is a warning sign.
    `.cursorrules`). If it names only `CLAUDE.md` and the user's projects use `AGENTS.md` (check the
    profile and the current project), say so and name the lines that would need `AGENTS.md` added.
 
-## Step 5: write the report
+## Step 5: reply in chat
+
+Keep it short. If the user's own instructions set a reply format, use it. Otherwise:
+
+1. One line each for **A**, **B** and **C** with the verdict and the main reason.
+2. The recommendation (Install / Install with limits / Watch / Skip).
+3. One closing question offering the saved report, worded so the user knows what they get:
+   "Want a saved report? I'd write report.md (a Markdown copy for Claude to read in later
+   sessions) and report.html (a styled page for you to read) in `<report folder>`."
+
+Write no files yet. Do not offer to install in the same breath as a "Don't install" or
+"Can't assess" verdict.
+
+Keep the work folder until the user answers the report question: media frames for the report
+come from it. If the user moves on without answering, delete it (Step 7) before the next task.
+
+## Step 6: write the report (only if the user says yes)
 
 Fill `$SKILL_DIR/references/report-template.md` and save it as `<report folder>/report.md`.
 For media, copy 4 to 8 telling frames into `<report folder>/frames/` and list them in the
@@ -184,8 +201,13 @@ python3 -I "$SKILL_DIR/scripts/md_to_html.py" "<report folder>/report.md"
 Writing rules for the report: plain words, short sentences, no em dashes, cite file paths and
 URLs for every claim, and state what was not checked.
 
-Delete the work folder unless the user asks to keep the clone. Use the literal absolute path,
-quoted, from your normal working folder (never from inside the work folder):
+Reply with one line: the full paths to `report.html` and `report.md`.
+
+## Step 7: clean up
+
+After the report is written, or the user declines it, delete the work folder unless the user
+asks to keep the clone. Use the literal absolute path, quoted, from your normal working folder
+(never from inside the work folder):
 
 ```bash
 rm -rf -- "/private/var/folders/xy/abc123/T/vet-this/shiny-new-skill"
@@ -196,13 +218,3 @@ Two things break cleanup: `rm -rf $W` (an unquoted variable that could be empty;
 safety check blocks it), and deleting the folder the shell is standing in (every later command
 then fails with `getcwd: cannot access parent directories`). If that error shows up anyway, run
 `cd "$HOME"` once and carry on.
-
-## Step 6: reply in chat
-
-Keep it short. If the user's own instructions set a reply format, use it. Otherwise:
-
-1. One line each for **A**, **B** and **C** with the verdict and the main reason.
-2. The recommendation (Install / Install with limits / Watch / Skip).
-3. Full paths to `report.html` and `report.md`.
-
-Do not offer to install in the same breath as a "Don't install" or "Can't assess" verdict.

@@ -4,6 +4,16 @@ All notable changes to this skill are listed here. Versions follow [semver](http
 patch = fixes and scanner tuning, minor = new patterns, sources or checks, major = a change to the
 report format or profile file.
 
+## [2.2.0] - 2026-12-12
+
+### Changed
+- The verdicts now go in chat first, and no files are written by default. The reply ends by
+  offering a saved report, and says what it holds: `report.md` for Claude to read in later
+  sessions and `report.html` for the user to read. The report is written only on a yes.
+- Steps renumbered: 5 reply in chat, 6 write the report (on request), 7 clean up. The work
+  folder is kept until the user answers, so media frames are still there for the report.
+- `metadata.version` in SKILL.md corrected (it still said 2.0.2).
+
 ## [2.1.0] - 2026-12-04
 
 ### Added
