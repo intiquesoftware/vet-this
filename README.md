@@ -2,6 +2,8 @@
 
 ![Vet This: a magnifying glass inspecting a software package for hype, safety and fit](assets/vet-this-header.png)
 
+[![skills.sh](https://img.shields.io/badge/skills.sh-vet--this-2b5cff)](https://skills.sh/intiquesoftware/vet-this/vet-this)
+
 A Claude Code skill for the moment you see a hyped tool in a repo, a YouTube video or an
 Instagram reel and wonder whether to try it. Paste the link and ask. vet-this answers three
 questions:
@@ -66,6 +68,14 @@ bash ~/.claude/skills/vet-this/scripts/preflight.sh
 ```
 
 ## Install
+
+With the [skills](https://skills.sh) CLI (copies the folder into `~/.claude/skills/`):
+
+```bash
+npx skills add intiquesoftware/vet-this -g -a claude-code --copy
+```
+
+Or by hand, from a clone of this repo:
 
 ```bash
 cp -R vet-this ~/.claude/skills/
