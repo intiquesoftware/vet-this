@@ -76,6 +76,31 @@ check "  web link opens in new tab" has "$T/report.html" 'target="_blank" rel="n
 
 check "template asks for the instructions file" has "$ROOT/references/report-template.md" "Instructions file"
 
+# --- 4b. two layouts (2.3.0) ------------------------------------------------------------------
+echo "md_to_html.py layouts"
+F="$ROOT/tests/fixtures"
+for fx in repo no-repo; do
+  for lay in report dashboard; do
+    out="$T/$fx-$lay.html"
+    check "$fx / $lay renders" "$PY" -I "$S/md_to_html.py" "$F/$fx/report.md" "$out" --layout "$lay"
+    check "  has the footer credit" has "$out" "intiquesoftware.com"
+    if grep -q "vet-data\|javascript:" "$out"; then bad "  no raw vet-data or javascript: links"; else ok "  no raw vet-data or javascript: links"; fi
+    if grep -q "—" "$out"; then bad "  no em dashes"; else ok "  no em dashes"; fi
+    if grep -q "<script" "$out"; then bad "  no scripts"; else ok "  no scripts"; fi
+    if grep -o '<a href="http[^>]*>' "$out" | grep -vq 'target="_blank" rel="noopener"'; then bad "  every web link opens in a new tab"; else ok "  every web link opens in a new tab"; fi
+  done
+done
+check "repo dashboard draws the commit heatmap" has "$T/repo-dashboard.html" 'class="cal"'
+check "repo dashboard draws the release line" has "$T/repo-dashboard.html" 'class="rtl"'
+check "repo dashboard shows the star benchmark" has "$T/repo-dashboard.html" "repos tagged claude-code-plugin"
+check "no-repo dashboard says there is no repo" has "$T/no-repo-dashboard.html" "No repo to measure"
+if grep -q 'class="cal"\|class="rtl"' "$T/no-repo-dashboard.html"; then bad "no-repo dashboard has no empty charts"; else ok "no-repo dashboard has no empty charts"; fi
+check "no-repo safety shows nothing to install" has "$T/no-repo-dashboard.html" "Nothing to install"
+"$PY" -I "$S/md_to_html.py" "$T/report.md" "$T/old.html" --layout dashboard >/dev/null 2>"$T/old.err"
+check "old report with no vet-data still renders" test -s "$T/old.html"
+check "  and says why it fell back" has "$T/old.err" "no vet-data block"
+check "template has the vet-data block" has "$ROOT/references/report-template.md" '```vet-data'
+
 # --- 5. local video --------------------------------------------------------------------------
 echo "fetch_media.py (local file)"
 if command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null; then

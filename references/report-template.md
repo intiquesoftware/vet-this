@@ -66,3 +66,31 @@
 <div class="frames">
 <!-- Optional: 4 to 8 key frames copied to ./frames/ for video or reel sources -->
 </div>
+
+```vet-data
+{
+ "subject": "{Subject name}",
+ "what": "{one line: what it is}",
+ "reviewed": "{YYYY-MM-DD}",
+ "source": {"label": "{owner/repo or video title}", "url": "{https link}"},
+ "version": "{latest tag, or leave out}",
+ "recommendation": "{Install / Install with limits / Watch / Skip}",
+ "summary": "{one or two plain sentences covering hype, safety and fit}",
+ "hype": {"verdict": "{Lives up to it / Partly / Doesn't hold / Can't verify}", "level": "{pass|partly|fail|unknown}",
+  "why": "{one sentence}",
+  "claims": [{"claim": "{short claim, under 6 words}", "result": "{holds|partly|fails|unverified}", "note": "{2 to 4 words of proof}"}]},
+ "safety": {"verdict": "{Safe / Safe with caveats / Don't install / Can't assess}", "level": "{pass|partly|fail|unknown}",
+  "why": "{one sentence}",
+  "nothing_to_install": false,
+  "reach": [{"what": "{internet|files|programs|chat|keys}", "state": "{none|limited|yes|unknown}", "label": "{2 words, e.g. Sends nothing}", "detail": "{one plain sentence for the hover}"}],
+  "scan": {"high": 0, "medium": 0, "low": 0, "dismissed": 0}},
+ "fit": {"verdict": "{Good fit / Maybe, for X / No fit / Skipped}", "level": "{pass|qualified|partly|fail|unknown}",
+  "why": "{one sentence}", "overlaps": 0, "helps_with": ["{2 to 3 words}"], "money": "{$0 · MIT}",
+  "setup": {"level": 1, "note": "{what setup takes}"}, "upkeep": {"level": 1, "note": "{what upkeep takes}"}},
+ "next": {"ask": "{what to ask Claude}", "run": "{the safest command, or leave out}"},
+ "evidence": [{"label": "{claim, 2 words}", "text": "{proof with a file path}"}],
+ "not_checked": "{one sentence}",
+ "sources": [{"label": "{name}", "url": "{https link}"}],
+ "media": {"channel": "{for videos and posts}", "posted": "{YYYY-MM-DD}", "views": "{n}", "url": "{https link}", "frames": ["frames/NAME.jpg"]}
+}
+```

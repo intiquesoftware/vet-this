@@ -2,7 +2,7 @@
 """Public GitHub signals for a repo, via the REST API (no gh CLI needed).
 
 Usage:
-  python3 repo_stats.py <owner/repo | github URL> [--out stats.json]
+  python3 repo_stats.py <owner/repo | github URL> [--out stats.json] [--topic claude-code-plugin]
 
 Uses $GITHUB_TOKEN if set (higher rate limit). Read-only; sends no user data.
 """
@@ -13,6 +13,7 @@ import os
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 
 API = "https://api.github.com"
@@ -46,6 +47,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("repo")
     ap.add_argument("--out")
+    ap.add_argument("--topic", help="topic to benchmark against (default: the repo's first topic)")
     a = ap.parse_args()
     # Accepts owner/repo or any github.com URL, including /tree/... and ?query paths.
     parts = [p for p in a.repo.split("github.com/")[-1].split("#")[0].split("?")[0].split("/") if p]
@@ -88,6 +90,46 @@ def main():
     s["recent_releases"] = [{"tag": r["tag_name"], "date": r["published_at"],
                              "assets": [x["name"] for x in r.get("assets", [])]}
                             for r in rel] if isinstance(rel, list) else []
+
+    # For the report's Health visuals: every release, commits per day, and who made them.
+    rel, _ = get(f"/repos/{owner}/{name}/releases?per_page=100")
+    s["releases"] = sorted(({"tag": r["tag_name"], "date": (r.get("published_at") or r.get("created_at") or "")[:10]}
+                            for r in rel if not r.get("draft")), key=lambda r: r["date"]) if isinstance(rel, list) else []
+    by_day = {}
+    for page in (1, 2, 3):  # the most recent 300 commits is plenty for the heatmap
+        cm, _ = get(f"/repos/{owner}/{name}/commits?per_page=100&page={page}")
+        if not isinstance(cm, list) or not cm:
+            break
+        for c in cm:
+            d = ((c.get("commit") or {}).get("author") or {}).get("date", "")[:10]
+            if d:
+                by_day[d] = by_day.get(d, 0) + 1
+        if len(cm) < 100:
+            break
+    s["commits_by_day"] = dict(sorted(by_day.items()))
+    co, _ = get(f"/repos/{owner}/{name}/contributors?per_page=30&anon=1")
+    s["contributors_top"] = [{"login": c.get("login") or c.get("name") or "anonymous",
+                              "commits": c.get("contributions", 0)} for c in co] if isinstance(co, list) else []
+
+    # Benchmark against repos that share the subject's first topic (skipped when it has none).
+    t = a.topic or (s["topics"][0] if s["topics"] else None)
+    if t:
+        def count(q):
+            r, _ = get("/search/repositories?per_page=1&q=" + urllib.parse.quote(q))
+            return r.get("total_count") if isinstance(r, dict) and "_error" not in r else None
+        six_months_ago = (dt.date.today() - dt.timedelta(days=182)).isoformat()
+        top, _ = get("/search/repositories?per_page=1&sort=stars&order=desc&q=" + urllib.parse.quote(f"topic:{t}"))
+        b = {"topic": t, "total": count(f"topic:{t}"),
+             "at_least_these_stars": count(f"topic:{t} stars:>={max(s['stars'], 1)}"),
+             "with_1k": count(f"topic:{t} stars:>=1000"), "with_10k": count(f"topic:{t} stars:>=10000"),
+             "biggest": ((top.get("items") or [{}])[0].get("stargazers_count") if isinstance(top, dict) else None),
+             "created_after_this": count(f"topic:{t} created:>{s['created_at'][:10]}"),
+             "older_than_6_months": count(f"topic:{t} created:<{six_months_ago}")}
+        if all(v is not None for v in b.values()) and b["total"]:
+            s["benchmark"] = b
+        else:
+            s["benchmark_skipped"] = {k: v for k, v in b.items() if v is None} or "no repos with that topic"
+    s["fetched_on"] = dt.date.today().isoformat()
 
     iss, _ = get(f"/repos/{owner}/{name}/issues?state=all&per_page=15&sort=comments")
     s["most_discussed_issues"] = [{"n": i["number"], "title": i["title"], "state": i["state"],

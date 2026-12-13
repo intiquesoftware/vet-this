@@ -90,14 +90,32 @@ it. Point to a different file with `VET_THIS_PROFILE=/path/to/profile.md`.
 Without a profile, reports go to `./vet-this-reports/` and part (C) uses only the current
 project and your installed skills.
 
-## Where reports go
+## Saved reports: pick how you read it
 
-Only when you ask for a saved report:
+The verdicts always come in chat first. At the end, vet-this asks whether you want a saved copy
+and how you want to read it:
+
+| Report page | Dashboard |
+|---|---|
+| ![Report page](assets/report-page.png) | ![Dashboard](assets/dashboard.png) |
+| A scrolling page to read top to bottom. | Everything on one screen, with charts: stars against similar repos, age, a commit heatmap, the release history. |
+
+Both come from the same `report.md`, so you can ask for the other one later without a new review.
+Reviews of a video or post with no repo show what the post offers (channel, date, views) and say
+there is no repo to measure, instead of empty charts.
+
+Each page ends with one light-gray line, "Made with vet-this, a free, open-source skill from
+Intique Software", linking to this repo and intiquesoftware.com. The links carry no tracking,
+and the page loads no scripts. The page uses the Geist font from Google Fonts when online and
+falls back to the system font offline.
+
+Saved files:
 
 ```
 <report_dir>/<YYYY-MM-DD>-<subject>/
-  report.md
-  report.html
+  report.md      (always: the copy Claude reads in later sessions)
+  report.html    (the layout you picked)
+  stats.json     (repo reviews: the GitHub numbers behind the charts)
   frames/        (video sources only)
 ```
 

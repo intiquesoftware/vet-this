@@ -1,0 +1,148 @@
+{
+ "full_name": "scasella/claude-flightdeck",
+ "description": "A Claude Code mod that puts a live agent dashboard in your terminal: context and cost, advisor timeline, every permission check, subagent cards and swimlanes.",
+ "homepage": "https://casella.dev/projects.html",
+ "stars": 404,
+ "forks": 67,
+ "watchers": 1,
+ "open_issues_and_prs": 4,
+ "license": "MIT",
+ "language": "TypeScript",
+ "created_at": "2026-10-02T17:23:13Z",
+ "age_days": 71,
+ "pushed_at": "2026-11-19T00:45:25Z",
+ "days_since_push": 24,
+ "archived": false,
+ "fork_of": null,
+ "default_branch": "main",
+ "topics": [
+  "agent-observability",
+  "agent-visualization",
+  "anthropic",
+  "claude",
+  "claude-code",
+  "claude-code-mod",
+  "claude-code-mods",
+  "claude-code-plugin",
+  "claude-mods",
+  "coding-agents",
+  "context-window",
+  "cost-tracking",
+  "developer-tools",
+  "function-hooks",
+  "llm-observability",
+  "multi-agent",
+  "observability",
+  "subagents",
+  "tui",
+  "typescript"
+ ],
+ "stars_per_day": 5.7,
+ "contributors": 6,
+ "commits": 68,
+ "recent_releases": [
+  {
+   "tag": "v0.6.2",
+   "date": "2026-11-19T00:45:33Z",
+   "assets": []
+  },
+  {
+   "tag": "v0.6.1",
+   "date": "2026-11-07T14:34:36Z",
+   "assets": []
+  },
+  {
+   "tag": "v0.6.0",
+   "date": "2026-11-04T14:38:13Z",
+   "assets": []
+  }
+ ],
+ "releases": [
+  {
+   "tag": "v0.3.2",
+   "date": "2026-10-02"
+  },
+  {
+   "tag": "v0.3.1",
+   "date": "2026-10-02"
+  },
+  {
+   "tag": "v0.3.0",
+   "date": "2026-10-02"
+  },
+  {
+   "tag": "v0.4.0",
+   "date": "2026-10-12"
+  },
+  {
+   "tag": "v0.5.1",
+   "date": "2026-10-24"
+  },
+  {
+   "tag": "v0.5.0",
+   "date": "2026-10-24"
+  },
+  {
+   "tag": "v0.6.0",
+   "date": "2026-11-04"
+  },
+  {
+   "tag": "v0.6.1",
+   "date": "2026-11-07"
+  },
+  {
+   "tag": "v0.6.2",
+   "date": "2026-11-19"
+  }
+ ],
+ "commits_by_day": {
+  "2026-10-02": 7,
+  "2026-10-10": 1,
+  "2026-10-12": 6,
+  "2026-10-21": 1,
+  "2026-10-22": 1,
+  "2026-10-24": 27,
+  "2026-11-04": 9,
+  "2026-11-07": 6,
+  "2026-11-09": 1,
+  "2026-11-18": 6,
+  "2026-11-19": 3
+ },
+ "contributors_top": [
+  {
+   "login": "scasella",
+   "commits": 63
+  },
+  {
+   "login": "Alendro305",
+   "commits": 1
+  },
+  {
+   "login": "bhpdev1",
+   "commits": 1
+  },
+  {
+   "login": "Jean Brito",
+   "commits": 1
+  },
+  {
+   "login": "prabhuSub",
+   "commits": 1
+  },
+  {
+   "login": "vihrea1337",
+   "commits": 1
+  }
+ ],
+ "benchmark": {
+  "topic": "claude-code-plugin",
+  "total": 20718,
+  "at_least_these_stars": 129,
+  "with_1k": 57,
+  "with_10k": 11,
+  "biggest": 210713,
+  "created_after_this": 11612,
+  "older_than_6_months": 3843
+ },
+ "fetched_on": "2026-12-10"
+}

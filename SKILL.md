@@ -5,7 +5,7 @@ description: >
   reel, TikTok or X post that promotes one, and report three verdicts: (A) does it live up to
   the hype, (B) is it safe to install and use, and (C) is it a fit for the user's projects and
   workflows. Read-only: clones and reads code, never installs or runs it. Answers in chat, then
-  offers a saved report (report.md + report.html). Use when: "vet this", "/vet-this", "I'm curious about this repo/video/reel",
+  offers a saved copy as a report page or a one-screen dashboard (report.md + report.html). Use when: "vet this", "/vet-this", "I'm curious about this repo/video/reel",
   "is this legit", "is this safe to install", "does this live up to the hype", "should I
   install this", "review this skill/plugin/MCP", or the user pastes a repo, video or reel link
   about a tool and asks what you think. NOT for: installing the tool (offer that only after the
@@ -15,7 +15,7 @@ license: MIT
 user-invocable: true
 argument-hint: "<repo, video or reel URL, or local video path> [what you want to know]"
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   category: research
 ---
 
@@ -31,7 +31,7 @@ read-only. `$SKILL_DIR` below means the folder that contains this SKILL.md.
 | `scripts/fetch_media.py` | Video, reel or short: downloads it, caption, transcript, frames, links found. |
 | `scripts/repo_stats.py` | GitHub signals: stars, age, contributors, releases, issues, star velocity, owner. |
 | `scripts/safety_scan.py` | Static scan of a cloned repo for risky patterns. Leads, not verdicts. |
-| `scripts/md_to_html.py` | report.md to a styled, self-contained report.html. |
+| `scripts/md_to_html.py` | report.md to a self-contained report.html: `--layout report` (scrolling page) or `--layout dashboard` (one screen). |
 
 ## Hard rules
 
@@ -129,13 +129,15 @@ file or the caption text. Do not use browser cookies unless the user's profile s
 ## Step 3: repo sources
 
 ```bash
-python3 -I "$SKILL_DIR/scripts/repo_stats.py" "<owner/repo>" --out "<work>/stats.json"
+python3 -I "$SKILL_DIR/scripts/repo_stats.py" "<owner/repo>" --topic "<topic>" --out "<work>/stats.json"
 GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 --no-recurse-submodules \
   "https://github.com/<owner>/<repo>.git" "<work>/repo"
 python3 -I "$SKILL_DIR/scripts/safety_scan.py" "<work>/repo" --out "<work>/scan.md"
 ```
 
-`<work>` is the literal absolute path from Step 1, written out in full. Read the clone with
+`--topic` is the repo topic that names what kind of thing it is (for example `claude-code-plugin`,
+`mcp-server`); the report benchmarks stars and age against repos with that topic. Leave it out
+to use the repo's first topic. `<work>` is the literal absolute path from Step 1, written out in full. Read the clone with
 paths or `git -C "<work>/repo" ...`; do not `cd` into it.
 
 Then read by hand, following `$SKILL_DIR/references/safety-checklist.md`:
@@ -178,9 +180,9 @@ Keep it short. If the user's own instructions set a reply format, use it. Otherw
 
 1. One line each for **A**, **B** and **C** with the verdict and the main reason.
 2. The recommendation (Install / Install with limits / Watch / Skip).
-3. One closing question offering the saved report, worded so the user knows what they get:
-   "Want a saved report? I'd write report.md (a Markdown copy for Claude to read in later
-   sessions) and report.html (a styled page for you to read) in `<report folder>`."
+3. One closing question offering a saved copy, with the two ways to read it:
+   "Want a saved copy? Pick one: a **report page** (a scrolling page to read top to bottom) or a
+   **dashboard** (everything on one screen, with charts). I'd save it in `<report folder>`."
 
 Write no files yet. Do not offer to install in the same breath as a "Don't install" or
 "Can't assess" verdict.
@@ -188,15 +190,23 @@ Write no files yet. Do not offer to install in the same breath as a "Don't insta
 Keep the work folder until the user answers the report question: media frames for the report
 come from it. If the user moves on without answering, delete it (Step 7) before the next task.
 
-## Step 6: write the report (only if the user says yes)
+## Step 6: write the report (only if the user picks one)
 
-Fill `$SKILL_DIR/references/report-template.md` and save it as `<report folder>/report.md`.
-For media, copy 4 to 8 telling frames into `<report folder>/frames/` and list them in the
-frames block as `<img src="frames/NAME.jpg">`. Then:
+Fill `$SKILL_DIR/references/report-template.md` and save it as `<report folder>/report.md`,
+always, whichever layout was picked: it is the copy Claude reads in later sessions. Fill the
+`vet-data` block at the end too; the visuals are drawn from it. Use only what the review found:
+leave a field out rather than guess (the page shows "not measured" or hides that piece). For a
+repo, copy `<work>/stats.json` to `<report folder>/stats.json`. For media, copy 4 to 8 telling
+frames into `<report folder>/frames/`, list them in the frames block as
+`<img src="frames/NAME.jpg">`, and the best 4 in `media.frames`. Then render the layout the user
+picked (`report` or `dashboard`):
 
 ```bash
-python3 -I "$SKILL_DIR/scripts/md_to_html.py" "<report folder>/report.md"
+python3 -I "$SKILL_DIR/scripts/md_to_html.py" "<report folder>/report.md" --layout <report|dashboard>
 ```
+
+It writes one `report.html`. If the user later wants the other layout, run the same command with
+the other `--layout`; no new review is needed.
 
 Writing rules for the report: plain words, short sentences, no em dashes, cite file paths and
 URLs for every claim, and state what was not checked.

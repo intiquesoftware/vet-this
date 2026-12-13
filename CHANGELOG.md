@@ -4,6 +4,26 @@ All notable changes to this skill are listed here. Versions follow [semver](http
 patch = fixes and scanner tuning, minor = new patterns, sources or checks, major = a change to the
 report format or profile file.
 
+## [2.3.0] - 2026-12-12
+
+### Added
+- Two ways to read a saved review: a **report page** (scrolling) or a **dashboard** (one screen).
+  The chat reply now ends by asking which one, or neither. `report.md` is always written;
+  `md_to_html.py --layout report|dashboard` draws the page, and either layout can be made later
+  from the same `report.md`.
+- `report.md` gains a `vet-data` block with the numbers the visuals use (claim results, what the
+  tool can touch, scan counts, fit and cost).
+- `repo_stats.py` also saves every release, commits per day, per-contributor counts, and a star
+  and age benchmark against repos with the same topic (`--topic`).
+- Reviews with no repo show the post's facts and "No repo to measure" instead of empty charts.
+- A quiet footer credit linking to the repo and intiquesoftware.com (no tracking, no scripts).
+- Smoke tests for both layouts, with and without a repo, and for older reports (53 checks).
+
+### Changed
+- New look for report.html: Intique style (Geist, cobalt, cyan and mint, flat colors).
+- Links from report.md other than http(s) and relative paths are dropped, and only local
+  `frames/` images are kept, so a review's text cannot add active content to the page.
+
 ## [2.2.0] - 2026-12-12
 
 ### Changed
