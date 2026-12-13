@@ -57,7 +57,7 @@
 
 ## Recommendation
 
-{One of: Install / Install with these limits / Watch and recheck in N weeks / Skip. Then the next step, as text only. vet-this never installs.}
+{One of: Install / Install with these limits / Keep an eye on (recheck in N weeks) / Skip. Then the next step, as text only. vet-this never installs.}
 
 ## Sources
 
@@ -74,7 +74,7 @@
  "reviewed": "{YYYY-MM-DD}",
  "source": {"label": "{owner/repo or video title}", "url": "{https link}"},
  "version": "{latest tag, or leave out}",
- "recommendation": "{Install / Install with limits / Watch / Skip}",
+ "recommendation": "{Install / Install with limits / Keep an eye on / Skip}",
  "summary": "{one or two plain sentences covering hype, safety and fit}",
  "hype": {"verdict": "{Lives up to it / Partly / Doesn't hold / Can't verify}", "level": "{pass|partly|fail|unknown}",
   "why": "{one sentence}",

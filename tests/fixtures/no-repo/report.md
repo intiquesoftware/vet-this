@@ -12,7 +12,7 @@ A sales demo of a hosted product. Nothing to install and no code to read.
  "what": "A video demo of a hosted tool that builds small-business websites.",
  "reviewed": "2026-12-09",
  "source": {"label": "YouTube video", "url": "https://www.youtube.com/watch?v=example"},
- "recommendation": "Watch",
+ "recommendation": "Keep an eye on",
  "summary": "The demo is real but scripted; the product is a paid hosted service with no public code.",
  "hype": {"verdict": "Partly", "level": "partly", "claims": [
    {"claim": "Builds a site in minutes", "result": "holds", "note": "shown on screen"},

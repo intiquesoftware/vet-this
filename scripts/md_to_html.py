@@ -144,7 +144,7 @@ body{font-size:.88rem;line-height:1.45}
 .hero .what{font-size:1.02rem;color:#4a505c;margin:0}
 .hero .meta{font-size:.78rem;color:var(--mute);text-align:right;line-height:1.6}
 .summary{grid-column:span 12;display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:center;background:#fff;border:1px solid var(--cob-line);border-radius:22px;padding:.8rem 1.4rem;box-shadow:0 10px 30px rgba(43,92,255,.08)}
-.slab{font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cob);writing-mode:vertical-rl;transform:rotate(180deg);border-left:1px solid var(--cob-line);padding-left:.6rem}
+.slab{font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cob);align-self:stretch;display:flex;align-items:center;border-right:1px solid var(--cob-line);padding-right:1.2rem}
 .sverdict{font-size:1.3rem;color:var(--cob);line-height:1.2}
 .stext{margin:.15rem 0 0;font-size:.92rem;color:var(--body)}
 .schips{display:flex;gap:.5rem;margin-top:.45rem;flex-wrap:wrap}
@@ -728,7 +728,7 @@ def media_card(d):
             facts.append(f'<div class="fact"><span class="n">{inline(v)}</span><span class="u hcard"><span class="u">{lab}</span></span></div>')
     thumbs = [f'<img src="{html.escape(h)}" alt="">' for h in (safe_href(s) for s in (m.get("frames") or [])[:4])
               if h and not re.match(r"https?://", h)]
-    link_ = a_ext(m.get("url"), "Watch the source") if m.get("url") else ""
+    link_ = a_ext(m.get("url"), "Open the source") if m.get("url") else ""
     return ('<section class="box s12 rise d5"><div class="media">'
             + (f'<div class="thumbs">{"".join(thumbs)}</div>' if thumbs else "")
             + f'<div><div class="sub">No repo to measure</div><div class="facts">{"".join(facts) or "<span class=small>Only the post itself was reviewed.</span>"}</div>'

@@ -176,13 +176,19 @@ issues, and a new owner account is a warning sign.
 
 ## Step 5: reply in chat
 
-Keep it short. If the user's own instructions set a reply format, use it. Otherwise:
+Keep it short, plain prose, in this shape (the user's own instructions may add to it, such as
+an extra line per tool, but keep the shape):
 
-1. One line each for **A**, **B** and **C** with the verdict and the main reason.
-2. The recommendation (Install / Install with limits / Watch / Skip).
-3. One closing question offering a saved copy, with the two ways to read it:
-   "Want a saved copy? Pick one: a **report page** (a scrolling page to read top to bottom) or a
-   **dashboard** (everything on one screen, with charts). I'd save it in `<report folder>`."
+1. **One paragraph covering hype, safety and fit** in plain sentences, tied to the user's own
+   work: what holds and what can't be checked, what installing or using it would expose, and
+   what they already have that overlaps. No A/B/C labels, bold headers, bullet lists or
+   per-verdict sections in chat; those go in the saved copy.
+2. **"My pick:"** the recommendation (Install / Install with limits / Keep an eye on / Skip) as the
+   concrete next move, with one example task from the user's work.
+3. **Sources on one line**, primary sources first, secondary ones labeled.
+4. **One closing question** in the text, offering a saved copy with the two ways to read it:
+   "Want a saved copy as a **report page** (a scrolling page to read top to bottom) or a
+   **dashboard** (everything on one screen, with charts)? I'd save it in `<report folder>`."
 
 Write no files yet. Do not offer to install in the same breath as a "Don't install" or
 "Can't assess" verdict.

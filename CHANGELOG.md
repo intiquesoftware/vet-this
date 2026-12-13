@@ -4,7 +4,7 @@ All notable changes to this skill are listed here. Versions follow [semver](http
 patch = fixes and scanner tuning, minor = new patterns, sources or checks, major = a change to the
 report format or profile file.
 
-## [2.3.0] - 2026-12-12
+## [2.3.0] - 2026-12-13
 
 ### Added
 - Two ways to read a saved review: a **report page** (scrolling) or a **dashboard** (one screen).
@@ -23,6 +23,11 @@ report format or profile file.
 - New look for report.html: Intique style (Geist, cobalt, cyan and mint, flat colors).
 - Links from report.md other than http(s) and relative paths are dropped, and only local
   `frames/` images are kept, so a review's text cannot add active content to the page.
+- Chat reply shape: one plain paragraph covering hype, safety and fit, then "My pick:", sources
+  on one line, and the report-or-dashboard question. No A/B/C labels or sections in chat; the
+  saved copy keeps them.
+- The "Watch" recommendation is now "Keep an eye on", so it can't be read as "watch the video".
+- Dashboard: the Summary label reads horizontally, with the rule moved to its right.
 
 ## [2.2.0] - 2026-12-12
 
