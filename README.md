@@ -4,6 +4,10 @@
 
 [![skills.sh](https://img.shields.io/badge/skills.sh-vet--this-2b5cff)](https://skills.sh/intiquesoftware/vet-this/vet-this)
 
+![Demo: vet-this reviews a sample skill, finds code that sends AWS keys to an outside server, and answers Don't install](assets/vet-this-demo.gif)
+
+*A real review of a sample skill we made, with the risky code planted on purpose.*
+
 A Claude Code skill for the moment you see a hyped tool in a repo, a YouTube video or an
 Instagram reel and wonder whether to try it. Paste the link and ask. vet-this answers three
 questions:
